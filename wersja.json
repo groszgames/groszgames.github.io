@@ -1,6 +1,15 @@
 {
-  "wersja_kod": 28,
-  "wersja": "2.1",
-  "opis_pl": "Wersja 2.1 „Portfel menedżera”: własne pieniądze trenera, salon (auta, domy, ubrania), prestiż, szatnia, Twoi ludzie (analityk, skaut, agent, rzecznik), kursy trenerskie i poprawki.",
-  "opis_en": "Version 2.1 \"Manager's wallet\": your own money, showroom (cars, homes, clothes), prestige, wardrobe, your people (analyst, scout, agent, press officer), coaching courses and fixes."
+  "wersja_kod": 30,
+  "wersja": "3.0",
+  "opis_pl": "Wersja 3.0 „Świat siatkówki”: ligi Włoch, Niemiec, Francji i Japonii, Liga Mistrzów i puchary świata, kariera bez granic, menedżer do poziomu 30, gala sezonu, szybkie przewijanie, cele zarządu co miesiąc – plus skrzynie, album legend i nagroda dnia.",
+  "opis_en": "Version 3.0 \"World of volleyball\": leagues in Italy, Germany, France and Japan, the Champions League and world cups, career without borders, manager up to level 30, season gala, fast-forward, monthly board goals – plus chests, a legends album and a daily reward.",
+  "opis_it": "Versione 3.0 \"Mondo della pallavolo\": campionati di Italia, Germania, Francia e Giappone, Champions League e coppe mondiali, carriera senza confini, manager fino al livello 30, gala della stagione, avanti veloce, obiettivi mensili – più forzieri, album delle leggende e premio giornaliero.",
+  "kody": [
+    {
+      "kod": "SWIETA26",
+      "nagroda": "srebr",
+      "ile": 1,
+      "do": "2027-01-06"
+    }
+  ]
 }

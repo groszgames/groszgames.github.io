@@ -10,6 +10,12 @@
       "nagroda": "srebr",
       "ile": 1,
       "do": "2027-01-06"
+    },
+    {
+      "kod": "SPM30",
+      "nagroda": "zlota",
+      "ile": 1,
+      "do": "2027-01-31"
     }
   ]
 }

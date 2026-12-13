@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skinnende Rent</title><meta name="description" content="Przykładowa strona firmy sprzątającej (demo)."><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✨</text></svg>">
+<style>:root{--ink:#0b2b2a;--mut:#4f6665;--bg:#fff;--acc:#0d9488;--acc2:#5eead4;--soft:#ecfdf9;--hero:linear-gradient(135deg,#0f766e,#115e59 55%,#134e4a)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55}
+html[lang=pl] .no,html[lang=nb] .pl{display:none}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1140px;margin:0 auto;padding:0 22px}
+.demo{background:#111;color:#fff;font-size:12.5px;text-align:center;padding:7px 10px;letter-spacing:.2px}
+.demo b{color:var(--acc2)}
+header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid #0001}
+.nav{display:flex;align-items:center;gap:22px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:19px;letter-spacing:-.3px}
+.logo i{width:36px;height:36px;border-radius:10px;background:var(--acc);display:grid;place-items:center;color:#fff;font-style:normal;font-size:18px}
+.logo small{display:block;font-weight:500;font-size:11px;color:var(--mut);letter-spacing:.4px;text-transform:uppercase;margin-top:-3px}
+.links{display:flex;gap:22px;margin-left:auto;font-size:14.5px;font-weight:500;color:var(--mut)}
+.links a:hover{color:var(--ink)}
+.lang{display:flex;border:1px solid #0002;border-radius:99px;overflow:hidden;font-size:13px;font-weight:700}
+.lang button{border:0;background:none;padding:6px 12px;cursor:pointer;color:var(--mut);font:inherit}
+.lang button.on{background:var(--ink);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:12px;font-weight:700;font-size:15px;border:0;cursor:pointer;font-family:inherit}
+.b1{background:var(--acc);color:#fff;box-shadow:0 8px 22px -8px var(--acc)}
+.b2{background:#fff;color:var(--ink);border:1px solid #0002}
+.hero{background:var(--hero);color:#fff;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding-top:70px;padding-bottom:80px}
+.tag{display:inline-block;background:#ffffff1f;border:1px solid #ffffff33;padding:6px 14px;border-radius:99px;font-size:13px;font-weight:600;margin-bottom:18px}
+h1{font-size:50px;line-height:1.07;letter-spacing:-1.4px;font-weight:800;margin-bottom:18px}
+h1 em{font-style:normal;color:var(--acc2)}
+.hero p.lead{font-size:18px;opacity:.88;max-width:520px;margin-bottom:28px}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap}
+.hero .b2{background:#ffffff14;color:#fff;border-color:#ffffff40}
+.stats{display:flex;gap:30px;margin-top:38px}
+.stats b{display:block;font-size:28px;font-weight:800;color:var(--acc2)}
+.stats span{font-size:13px;opacity:.75}
+.art{position:relative}
+.art svg{width:100%;height:auto;display:block;filter:drop-shadow(0 30px 40px #0005)}
+section{padding:84px 0}
+.h2{text-align:center;max-width:640px;margin:0 auto 46px}
+.h2 small{color:var(--acc);font-weight:800;font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
+.h2 h2{font-size:36px;letter-spacing:-.8px;line-height:1.15;margin:8px 0 10px}
+.h2 p{color:var(--mut)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.card{background:#fff;border-radius:18px;padding:26px;border:1px solid #0000000f;box-shadow:0 10px 30px -18px #0003;transition:.2s}
+.card:hover{transform:translateY(-4px);box-shadow:0 18px 40px -18px #0004}
+.ic{width:50px;height:50px;border-radius:14px;background:var(--soft);display:grid;place-items:center;font-size:24px;margin-bottom:16px}
+.card h3{font-size:18px;margin-bottom:6px}
+.card p{color:var(--mut);font-size:14.5px}
+.why{background:var(--soft)}
+.why .grid{grid-template-columns:repeat(4,1fr)}
+.why .card{text-align:center}
+.why .ic{margin:0 auto 14px;background:#fff}
+.price .grid{align-items:stretch}
+.pc{display:flex;flex-direction:column}
+.pc.top{background:var(--ink);color:#fff;transform:scale(1.03)}
+.pc.top p,.pc.top li{color:#fffc}
+.pc .lab{font-size:12px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:var(--acc)}
+.pc.top .lab{color:var(--acc2)}
+.pc .val{font-size:34px;font-weight:800;margin:8px 0 2px;letter-spacing:-1px}
+.pc .val small{font-size:14px;font-weight:500;opacity:.7}
+.pc ul{list-style:none;margin:16px 0 22px;flex:1}
+.pc li{padding:7px 0;border-bottom:1px dashed #0001;font-size:14.5px;color:var(--mut)}
+.pc li:before{content:"✓ ";color:var(--acc);font-weight:800}
+.pc.top li{border-color:#fff2}
+.note{text-align:center;color:var(--mut);font-size:13px;margin-top:22px}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:s}
+.st{position:relative;padding-top:56px}
+.st:before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:42px;height:42px;border-radius:50%;background:var(--acc);color:#fff;font-weight:800;display:grid;place-items:center;font-size:18px}
+.st h3{font-size:17px;margin-bottom:6px}.st p{color:var(--mut);font-size:14.5px}
+.rev{background:var(--soft)}
+.stars{color:#f5a623;letter-spacing:2px;margin-bottom:10px}
+.who{display:flex;align-items:center;gap:12px;margin-top:16px}
+.av{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800}
+.who b{display:block;font-size:14.5px}.who span{font-size:12.5px;color:var(--mut)}
+.faq{max-width:760px;margin:0 auto}
+details{background:#fff;border:1px solid #0000001a;border-radius:14px;padding:18px 22px;margin-bottom:12px}
+summary{font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+summary:after{content:"+";color:var(--acc);font-size:22px;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--mut);margin-top:10px;font-size:15px}
+.contact{background:var(--hero);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:start}
+.contact h2{font-size:36px;letter-spacing:-.8px;line-height:1.15;margin-bottom:14px}
+.contact p{opacity:.85}
+.ci{margin-top:28px;display:grid;gap:14px}
+.ci>div{display:flex;gap:14px;align-items:center;background:#ffffff12;padding:14px 18px;border-radius:14px}
+.ci b{display:block;font-size:13px;opacity:.7;font-weight:500}
+form{background:#fff;color:var(--ink);border-radius:20px;padding:28px;display:grid;gap:14px;grid-template-columns:1fr 1fr}
+form .full{grid-column:1/-1}
+label{font-size:13px;font-weight:700;display:grid;gap:6px}
+input,select,textarea{font:inherit;font-weight:400;padding:12px 14px;border:1px solid #0002;border-radius:10px;background:#fafafa;width:100%}
+textarea{min-height:110px;resize:vertical}
+.ok{display:none;background:#e7f7ec;color:#17733a;padding:12px;border-radius:10px;font-size:14px;font-weight:600}
+footer{background:#0b0d12;color:#fff9;font-size:13.5px;padding:34px 0}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer b{color:#fff}
+.call{display:none}
+@media(max-width:900px){
+ .links{display:none}
+ .hero .wrap,.contact .wrap{grid-template-columns:1fr}
+ .art{max-width:420px;margin:0 auto}
+ h1{font-size:36px}
+ .grid,.why .grid,.steps{grid-template-columns:1fr 1fr}
+ .pc.top{transform:none}
+}
+@media(max-width:600px){
+ .grid,.why .grid,.steps{grid-template-columns:1fr}
+ section{padding:60px 0}
+ .h2 h2,.contact h2{font-size:28px}
+ .hero .wrap{padding-top:44px;padding-bottom:56px}
+ .stats{gap:20px}.stats b{font-size:22px}
+ form{grid-template-columns:1fr;padding:22px}
+ .nav .b1{display:none}
+ .call{display:flex;position:fixed;bottom:14px;left:14px;right:14px;z-index:30;justify-content:center}
+ footer{padding-bottom:90px}
+}
+</style></head>
+<body data-tpl="Skinnende Rent – Sprzątanie w Oslo" data-tno="Skinnende Rent – Rengjøring i Oslo">
+<div class="demo"><span class="pl"><b>Projekt przykładowy (demo)</b> – fikcyjna firma, strona pokazowa autorstwa Grosz Games.</span><span class="no"><b>Eksempelprosjekt (demo)</b> – fiktivt firma, visningsside laget av Grosz Games.</span></div>
+<header><div class="wrap nav">
+<a href="#" class="logo"><i>✨</i><div>Skinnende Rent<small>Renhold · Oslo</small></div></a>
+<nav class="links"><a href="#uslugi"><span class="pl">Usługi</span><span class="no">Tjenester</span></a><a href="#cennik"><span class="pl">Cennik</span><span class="no">Priser</span></a><a href="#opinie"><span class="pl">Opinie</span><span class="no">Omtaler</span></a><a href="#faq">FAQ</a><a href="#kontakt"><span class="pl">Kontakt</span><span class="no">Kontakt</span></a></nav>
+<div class="lang"><button data-l="pl">PL</button><button data-l="nb">NO</button></div>
+<a href="#kontakt" class="btn b1"><span class="pl">Darmowa wycena</span><span class="no">Gratis befaring</span></a>
+</div></header>
+<div class="hero"><div class="wrap"><div>
+<div class="tag"><span class="pl">⭐ 4,9 / 5 · ponad 200 stałych klientów</span><span class="no">⭐ 4,9 / 5 · over 200 faste kunder</span></div>
+<h1><span class="pl">Czysty dom, <em>więcej czasu</em> dla Ciebie</span><span class="no">Rent hjem, <em>mer tid</em> til deg</span></h1>
+<p class="lead"><span class="pl">Sprzątanie mieszkań, domów i biur w Oslo. Sprawdzony zespół, własne środki i stała ekipa – po polsku, norwesku i angielsku.</span><span class="no">Rengjøring av leiligheter, hus og kontorer i Oslo. Faste, erfarne renholdere med egne midler – på norsk, polsk og engelsk.</span></p>
+<div class="cta"><a href="#kontakt" class="btn b1"><span class="pl">Zamów sprzątanie</span><span class="no">Bestill rengjøring</span> →</a><a href="#uslugi" class="btn b2"><span class="pl">Zobacz usługi</span><span class="no">Se tjenester</span></a></div>
+<div class="stats"><div><b>200+</b><span><span class="pl">stałych klientów</span><span class="no">faste kunder</span></span></div><div><b>24 h</b><span><span class="pl">na odpowiedź</span><span class="no">svartid</span></span></div><div><b>100%</b><span><span class="pl">gwarancji zadowolenia</span><span class="no">fornøyd-garanti</span></span></div></div>
+</div><div class="art"><svg viewBox="0 0 480 420" xmlns="http://www.w3.org/2000/svg">
+<circle cx="240" cy="210" r="175" fill="#ffffff18"/><circle cx="240" cy="210" r="125" fill="#ffffff22"/>
+<path d="M175 190 h130 l-14 150 a14 14 0 0 1-14 12 h-74 a14 14 0 0 1-14-12z" fill="#fff"/><rect x="165" y="176" width="150" height="22" rx="11" fill="#5eead4"/>
+<path d="M200 176 q40-60 80 0" fill="none" stroke="#fff" stroke-width="8"/>
+<circle cx="215" cy="160" r="22" fill="#ffffffcc"/><circle cx="250" cy="148" r="28" fill="#ffffffdd"/><circle cx="283" cy="163" r="19" fill="#ffffffbb"/>
+<g transform="translate(330 120)"><rect x="0" y="40" width="56" height="110" rx="14" fill="#14b8a6"/><rect x="14" y="14" width="28" height="30" fill="#0f766e"/><path d="M14 14 h50 v12 h-50z" fill="#0f766e"/><rect x="10" y="70" width="36" height="46" rx="6" fill="#fff9"/></g>
+<g fill="#fde047"><path d="M110 110 l7 20 20 7-20 7-7 20-7-20-20-7 20-7z"/><path d="M380 300 l5 14 14 5-14 5-5 14-5-14-14-5 14-5z"/><path d="M95 290 l4 11 11 4-11 4-4 11-4-11-11-4 11-4z"/></g>
+<g font-family="Inter,sans-serif"><rect x="40" y="40" width="160" height="54" rx="14" fill="#fff"/><text x="58" y="63" font-size="13" fill="#64748b">Neste vask</text><text x="58" y="83" font-size="16" font-weight="800" fill="#0f172a">Fredag 09:00 ✓</text></g>
+</svg></div></div></div>
+<section id="uslugi"><div class="wrap"><div class="h2"><small><span class="pl">Usługi</span><span class="no">Tjenester</span></small><h2><span class="pl">Sprzątamy tak, jak lubisz</span><span class="no">Vi vasker slik du vil ha det</span></h2><p><span class="pl">Jednorazowo albo regularnie – co tydzień lub co dwa tygodnie.</span><span class="no">Engangsvask eller fast avtale – hver uke eller annenhver uke.</span></p></div><div class="grid"><div class="card"><div class="ic">🏠</div><h3><span class="pl">Sprzątanie domów</span><span class="no">Boligvask</span></h3><p><span class="pl">Regularne sprzątanie mieszkań i domów.</span><span class="no">Fast rengjøring av leiligheter og hus.</span></p></div><div class="card"><div class="ic">📦</div><h3><span class="pl">Po przeprowadzce</span><span class="no">Flyttevask</span></h3><p><span class="pl">Dokładne sprzątanie przy wyprowadzce – z gwarancją.</span><span class="no">Grundig flyttevask med garanti.</span></p></div><div class="card"><div class="ic">🏢</div><h3><span class="pl">Biura</span><span class="no">Kontorer</span></h3><p><span class="pl">Czyste biuro po godzinach pracy.</span><span class="no">Rent kontor etter arbeidstid.</span></p></div><div class="card"><div class="ic">🪟</div><h3><span class="pl">Mycie okien</span><span class="no">Vindusvask</span></h3><p><span class="pl">Okna, ramy i parapety bez smug.</span><span class="no">Vinduer, karmer og lister uten striper.</span></p></div><div class="card"><div class="ic">🧽</div><h3><span class="pl">Generalne porządki</span><span class="no">Hovedrengjøring</span></h3><p><span class="pl">Wiosenne i świąteczne gruntowne sprzątanie.</span><span class="no">Grundig vår- og julevask.</span></p></div><div class="card"><div class="ic">🛠️</div><h3><span class="pl">Po remoncie</span><span class="no">Byggvask</span></h3><p><span class="pl">Usuwamy pył i zabrudzenia po pracach budowlanych.</span><span class="no">Vi fjerner støv og smuss etter oppussing.</span></p></div></div></div></section>
+<section class="why"><div class="wrap"><div class="h2"><small><span class="pl">Dlaczego my</span><span class="no">Hvorfor oss</span></small><h2><span class="pl">Dlaczego warto nam zaufać</span><span class="no">Derfor kan du stole på oss</span></h2></div><div class="grid"><div class="card"><div class="ic">👥</div><h3><span class="pl">Stała ekipa</span><span class="no">Faste renholdere</span></h3><p><span class="pl">Te same osoby przy każdej wizycie.</span><span class="no">Samme personer hver gang.</span></p></div><div class="card"><div class="ic">🌿</div><h3><span class="pl">Eko środki</span><span class="no">Miljøvennlig</span></h3><p><span class="pl">Bezpieczne dla dzieci i zwierząt.</span><span class="no">Trygt for barn og dyr.</span></p></div><div class="card"><div class="ic">🔑</div><h3><span class="pl">Zaufanie</span><span class="no">Trygghet</span></h3><p><span class="pl">Ubezpieczenie i umowa na klucze.</span><span class="no">Forsikring og nøkkelavtale.</span></p></div><div class="card"><div class="ic">💯</div><h3><span class="pl">Gwarancja</span><span class="no">Garanti</span></h3><p><span class="pl">Coś nie tak? Poprawimy za darmo.</span><span class="no">Ikke fornøyd? Vi fikser det gratis.</span></p></div></div></div></section>
+<section id="cennik" class="price"><div class="wrap"><div class="h2"><small><span class="pl">Cennik</span><span class="no">Priser</span></small><h2><span class="pl">Proste ceny</span><span class="no">Enkle priser</span></h2><p><span class="pl">Przykładowe ceny dla mieszkań w Oslo.</span><span class="no">Eksempelpriser for boliger i Oslo.</span></p></div><div class="grid"><div class="card pc"><div class="lab"><span class="pl">Jednorazowo</span><span class="no">Engangsvask</span></div><div class="val">od 1 490 kr <small><span class="pl">/ wizyta</span><span class="no">/ besøk</span></small></div><p><span class="pl">Mieszkanie do 60 m².</span><span class="no">Bolig opptil 60 m².</span></p><ul><li><span class="pl">Kuchnia i łazienka</span><span class="no">Kjøkken og bad</span></li><li><span class="pl">Odkurzanie i mycie podłóg</span><span class="no">Støvsuging og gulvvask</span></li><li><span class="pl">Własne środki</span><span class="no">Egne midler</span></li></ul><a href="#kontakt" class="btn b2" style="justify-content:center"><span class="pl">Zapytaj o wycenę</span><span class="no">Be om pristilbud</span></a></div><div class="card pc top"><div class="lab"><span class="pl">Najpopularniejsze</span><span class="no">Mest populær</span></div><div class="val">od 990 kr <small><span class="pl">/ wizyta</span><span class="no">/ besøk</span></small></div><p><span class="pl">Stała umowa co 2 tygodnie.</span><span class="no">Fast avtale annenhver uke.</span></p><ul><li><span class="pl">Ta sama osoba co wizytę</span><span class="no">Samme renholder hver gang</span></li><li><span class="pl">Elastyczne terminy</span><span class="no">Fleksible tider</span></li><li><span class="pl">Bez okresu wypowiedzenia</span><span class="no">Ingen bindingstid</span></li><li><span class="pl">Gwarancja zadowolenia</span><span class="no">Fornøyd-garanti</span></li></ul><a href="#kontakt" class="btn b1" style="justify-content:center"><span class="pl">Zapytaj o wycenę</span><span class="no">Be om pristilbud</span></a></div><div class="card pc"><div class="lab"><span class="pl">Przeprowadzka</span><span class="no">Flyttevask</span></div><div class="val">od 3 900 kr <small><span class="pl">/ mieszkanie</span><span class="no">/ bolig</span></small></div><p><span class="pl">Sprzątanie gotowe do odbioru.</span><span class="no">Klar for overtakelse.</span></p><ul><li><span class="pl">Wnętrza szafek i AGD</span><span class="no">Inni skap og hvitevarer</span></li><li><span class="pl">Okna od środka</span><span class="no">Vinduer innvendig</span></li><li><span class="pl">Gwarancja odbioru</span><span class="no">Overtakelsesgaranti</span></li></ul><a href="#kontakt" class="btn b2" style="justify-content:center"><span class="pl">Zapytaj o wycenę</span><span class="no">Be om pristilbud</span></a></div></div><p class="note"><span class="pl">Ceny przykładowe, zawierają MVA. Dokładna wycena po oględzinach.</span><span class="no">Eksempelpriser inkl. mva. Endelig pris etter befaring.</span></p></div></section>
+<section><div class="wrap"><div class="h2"><small><span class="pl">Jak pracujemy</span><span class="no">Slik jobber vi</span></small><h2><span class="pl">Prosto, w 4 krokach</span><span class="no">Enkelt, i 4 steg</span></h2></div><div class="steps"><div class="st"><h3><span class="pl">Zamówienie</span><span class="no">Bestilling</span></h3><p><span class="pl">Wypełnij formularz lub zadzwoń.</span><span class="no">Fyll ut skjemaet eller ring.</span></p></div><div class="st"><h3><span class="pl">Wycena</span><span class="no">Pris</span></h3><p><span class="pl">Podajemy cenę w ciągu 24 h.</span><span class="no">Du får pris innen 24 timer.</span></p></div><div class="st"><h3><span class="pl">Sprzątanie</span><span class="no">Rengjøring</span></h3><p><span class="pl">Przyjeżdżamy o umówionej godzinie.</span><span class="no">Vi kommer til avtalt tid.</span></p></div><div class="st"><h3><span class="pl">Kontrola</span><span class="no">Kontroll</span></h3><p><span class="pl">Sprawdzasz – a my poprawiamy, jeśli trzeba.</span><span class="no">Du sjekker – vi retter opp om nødvendig.</span></p></div></div></div></section>
+<section id="opinie" class="rev"><div class="wrap"><div class="h2"><small><span class="pl">Opinie</span><span class="no">Omtaler</span></small><h2><span class="pl">Co mówią klienci</span><span class="no">Hva kundene sier</span></h2><p><span class="pl">Przykładowe opinie (strona demo).</span><span class="no">Eksempelomtaler (demoside).</span></p></div><div class="grid"><div class="card"><div class="stars">★★★★★</div><p>„<span class="pl">Pierwszy raz mieszkanie lśni po przeprowadzce. Właściciel przyjął bez uwag!</span><span class="no">Leiligheten var skinnende ren ved flytting. Utleier godkjente alt!</span>”</p><div class="who"><div class="av" style="background:#0d9488">KP</div><div><b>Kasia P.</b><span><span class="pl">Oslo, przeprowadzka</span><span class="no">Oslo, flyttevask</span></span></div></div></div><div class="card"><div class="stars">★★★★★</div><p>„<span class="pl">Mamy stałą umowę od roku – zawsze ta sama, bardzo dokładna pani.</span><span class="no">Fast avtale i et år – alltid samme, veldig grundige renholder.</span>”</p><div class="who"><div class="av" style="background:#134e4a">IS</div><div><b>Ingrid S.</b><span><span class="pl">Nordstrand, stała umowa</span><span class="no">Nordstrand, fast avtale</span></span></div></div></div><div class="card"><div class="stars">★★★★★</div><p>„<span class="pl">Biuro sprzątane po godzinach, nikt nam nie przeszkadza. Świetny kontakt.</span><span class="no">Kontoret vaskes etter arbeidstid. Upåklagelig service.</span>”</p><div class="who"><div class="av" style="background:#f59e0b">TR</div><div><b>Tomas R.</b><span><span class="pl">Majorstuen, biuro</span><span class="no">Majorstuen, kontor</span></span></div></div></div></div></div></section>
+<section id="faq"><div class="wrap"><div class="h2"><small>FAQ</small><h2><span class="pl">Najczęstsze pytania</span><span class="no">Ofte stilte spørsmål</span></h2></div><div class="faq"><details><summary><span class="pl">Czy muszę być w domu?</span><span class="no">Må jeg være hjemme?</span></summary><p><span class="pl">Nie. Wiele osób zostawia klucze – podpisujemy umowę na przechowanie kluczy.</span><span class="no">Nei. Mange gir oss nøkkel – vi signerer en nøkkelavtale.</span></p></details><details><summary><span class="pl">Czy przywozicie własne środki?</span><span class="no">Tar dere med egne midler?</span></summary><p><span class="pl">Tak, mamy własne ekologiczne środki i sprzęt.</span><span class="no">Ja, vi har egne miljøvennlige midler og utstyr.</span></p></details><details><summary><span class="pl">Czy mogę zrezygnować ze stałej umowy?</span><span class="no">Kan jeg si opp fast avtale?</span></summary><p><span class="pl">Tak, w każdej chwili, bez okresu wypowiedzenia.</span><span class="no">Ja, når som helst, uten bindingstid.</span></p></details><details><summary><span class="pl">Co, jeśli coś nie będzie czyste?</span><span class="no">Hva om noe ikke er rent?</span></summary><p><span class="pl">Daj znać w ciągu 24 h – przyjedziemy i poprawimy za darmo.</span><span class="no">Gi beskjed innen 24 timer – vi kommer og fikser det gratis.</span></p></details></div></div></section>
+<section id="kontakt" class="contact"><div class="wrap"><div>
+<h2><span class="pl">Odbierz wycenę w 24 godziny</span><span class="no">Få pris innen 24 timer</span></h2><p><span class="pl">Napisz, jak duże jest mieszkanie i jak często chcesz sprzątanie.</span><span class="no">Fortell hvor stor boligen er og hvor ofte du ønsker vask.</span></p>
+<div class="ci"><div>📞<div><b><span class="pl">Telefon</span><span class="no">Telefon</span></b>+47 000 00 000</div></div><div>✉️<div><b>E-mail</b>kontakt@example.com</div></div><div>📍<div><b><span class="pl">Obszar</span><span class="no">Område</span></b><span class="pl">Oslo i okolice</span><span class="no">Oslo og omegn</span></div></div><div>🕗<div><b><span class="pl">Godziny</span><span class="no">Åpningstider</span></b><span class="pl">Pon–pt 7–18, sob 9–14</span><span class="no">Man–fre 7–18, lør 9–14</span></div></div></div>
+</div><form>
+<label><span class="pl">Imię</span><span class="no">Navn</span><input required data-ph-pl="Jan Kowalski" data-ph-no="Ola Nordmann"></label>
+<label><span class="pl">Telefon</span><span class="no">Telefon</span><input required type="tel" data-ph-pl="+47 ..." data-ph-no="+47 ..."></label>
+<label class="full"><span class="pl">Rodzaj usługi</span><span class="no">Type tjeneste</span><select><option data-pl="Stałe sprzątanie" data-no="Fast rengjøring">Stałe sprzątanie</option><option data-pl="Jednorazowe" data-no="Engangsvask">Jednorazowe</option><option data-pl="Po przeprowadzce" data-no="Flyttevask">Po przeprowadzce</option><option data-pl="Biuro" data-no="Kontor">Biuro</option><option data-pl="Mycie okien" data-no="Vindusvask">Mycie okien</option></select></label>
+<label class="full"><span class="pl">Wiadomość</span><span class="no">Melding</span><textarea data-ph-pl="Np. mieszkanie 70 m², co 2 tygodnie…" data-ph-no="F.eks. leilighet 70 m², annenhver uke…"></textarea></label>
+<button class="btn b1 full" style="justify-content:center"><span class="pl">Wyślij zapytanie</span><span class="no">Send forespørsel</span></button>
+<div class="ok full"><span class="pl">✓ Dziękujemy! To strona demo – wiadomość nie została wysłana.</span><span class="no">✓ Takk! Dette er en demoside – meldingen ble ikke sendt.</span></div>
+</form></div></section>
+<footer><div class="wrap"><div><b>Skinnende Rent</b> · <span class="pl">fikcyjna firma – projekt demo</span><span class="no">fiktivt firma – demoprosjekt</span></div><div><span class="pl">Strona wykonana przez</span><span class="no">Nettside laget av</span> <b>Grosz Games</b> · groszgames.github.io</div></div></footer>
+<a href="#kontakt" class="btn b1 call"><span class="pl">Zamów sprzątanie</span><span class="no">Bestill rengjøring</span></a>
+<script>
+function setLang(l){document.documentElement.lang=l;document.querySelectorAll('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l==l));
+document.querySelectorAll('[data-ph-pl]').forEach(e=>e.placeholder=e.dataset['ph'+(l=='pl'?'Pl':'No')]);
+document.querySelectorAll('option[data-pl]').forEach(o=>o.textContent=o.dataset[l=='pl'?'pl':'no']);
+document.title=document.body.dataset['t'+(l=='pl'?'pl':'no')];try{localStorage.setItem('lang',l)}catch(e){}}
+document.querySelectorAll('.lang button').forEach(b=>b.onclick=()=>setLang(b.dataset.l));
+var q=new URLSearchParams(location.search).get('lang');var s=null;try{s=localStorage.getItem('lang')}catch(e){}
+setLang(q=='no'?'nb':q=='pl'?'pl':(s||'pl'));
+document.querySelector('form').onsubmit=function(e){e.preventDefault();this.querySelector('.ok').style.display='block';this.reset();};
+</script></body></html>

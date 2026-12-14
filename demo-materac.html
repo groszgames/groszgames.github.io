@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Konfigurator materaca – demo</title><meta name="robots" content="noindex">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🛏️</text></svg>">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f2ee;color:#1d2230;line-height:1.45}
+.demo{background:#111;color:#fff;font-size:12.5px;text-align:center;padding:7px 10px}.demo b{color:#ffd27a}
+header{background:#fff;border-bottom:1px solid #0001}
+header .w{display:flex;align-items:center;gap:12px;height:64px}
+.logo{width:38px;height:38px;border-radius:11px;background:#2f4b7c;color:#fff;display:grid;place-items:center;font-size:20px}
+header h1{font-size:19px;letter-spacing:-.3px}header small{display:block;color:#6b7280;font-size:12.5px;font-weight:500}
+.w{max-width:1180px;margin:0 auto;padding:0 18px}
+main.w{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;padding-top:24px;padding-bottom:60px;align-items:start}
+.vis{position:sticky;top:14px;background:#fff;border-radius:20px;padding:20px;box-shadow:0 10px 30px -20px #0004}
+.vis h2{font-size:16px;margin-bottom:4px}.vis .sub{color:#6b7280;font-size:13px;margin-bottom:12px}
+#svg{width:100%;height:auto;display:block}
+.kpi{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.kpi div{background:#f4f2ee;border-radius:12px;padding:10px 12px}.kpi b{display:block;font-size:20px;letter-spacing:-.4px}.kpi span{font-size:12px;color:#6b7280}
+.kpi .pr b{color:#2f4b7c}
+.card{background:#fff;border-radius:20px;padding:20px;margin-bottom:16px;box-shadow:0 10px 30px -20px #0004}
+.card h3{font-size:16px;display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.card h3 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:#2f4b7c;color:#fff;display:grid;place-items:center;font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1.5px solid #d6d3cc;background:#fff;border-radius:10px;padding:8px 12px;font:inherit;font-size:14px;cursor:pointer}
+.chip.on{border-color:#2f4b7c;background:#2f4b7c;color:#fff}
+.custom{display:none;gap:10px;margin-top:12px;align-items:end;flex-wrap:wrap}.custom.on{display:flex}
+label{font-size:12.5px;font-weight:600;color:#4b5563;display:grid;gap:4px}
+input,select{font:inherit;padding:9px 10px;border:1.5px solid #d6d3cc;border-radius:10px;background:#fff}
+input[type=number]{width:110px}
+.hint{font-size:12.5px;color:#6b7280;margin-top:8px}
+.edge{font-size:12px;font-weight:700;color:#6b7280;text-transform:uppercase;letter-spacing:.6px;margin:6px 0}
+.layer{display:flex;align-items:center;gap:8px;padding:8px;border:1.5px solid #ece9e3;border-radius:12px;margin-bottom:6px;background:#fff}
+.layer.auto{background:#f7f7f7;border-style:dashed}
+.sw{width:28px;height:28px;border-radius:7px;flex:none;border:1px solid #0002}
+.ln{flex:1;min-width:0;font-size:14px;font-weight:600;overflow-wrap:anywhere}.ln small{display:block;font-weight:500;color:#6b7280;font-size:12px}
+.layer select{padding:6px 8px}
+.ib{border:0;background:#f0eee9;border-radius:8px;width:32px;height:32px;font-size:15px;cursor:pointer;flex:none}
+.ib:disabled{opacity:.3;cursor:default}.ib.x{background:#fde8e8;color:#b42318}
+.add{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}.add select{flex:1;min-width:200px}
+.btn{border:0;border-radius:11px;padding:11px 16px;font:inherit;font-weight:700;cursor:pointer;background:#2f4b7c;color:#fff}
+.btn.y{background:#e8a33a;color:#1d2230}
+.cov{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.cov .chip{display:flex;align-items:center;gap:8px;justify-content:flex-start}
+.cov .chip span{width:18px;height:18px;border-radius:5px;border:1px solid #0003;flex:none}
+.sum table{width:100%;border-collapse:collapse;font-size:14px}.sum td{padding:6px 0;border-bottom:1px dashed #0001}.sum td:last-child{text-align:right;white-space:nowrap}
+.sum .tot td{font-weight:800;font-size:17px;border:0;padding-top:10px}
+.ok{display:none;background:#e7f7ec;color:#17733a;padding:12px;border-radius:10px;font-size:14px;font-weight:600;margin-top:10px}
+.warn{color:#b42318;font-size:13px;font-weight:600;margin-top:8px}
+details.adm{background:#1d2230;color:#fff;border-radius:20px;padding:18px 20px}
+details.adm summary{cursor:pointer;font-weight:700}
+.adm p{font-size:13px;opacity:.75;margin:8px 0 12px}
+.adm table{width:100%;border-collapse:collapse;font-size:13.5px}.adm td{padding:5px 0;border-bottom:1px solid #ffffff14}
+.adm input{width:90px;padding:6px 8px;background:#2a3142;color:#fff;border-color:#3b4458}
+.adm .row{display:flex;gap:8px;margin-top:12px}
+footer{text-align:center;font-size:12.5px;color:#6b7280;padding:20px}
+main.w>*{min-width:0}
+@media(max-width:900px){main.w{grid-template-columns:1fr}.vis{position:static}}
+@media(max-width:520px){.card,.vis{padding:16px}.layer{gap:6px;padding:7px}.ib{width:30px;height:30px}.add select{min-width:0;width:100%}.add .btn{width:100%}.kpi{gap:6px}.kpi div{padding:8px}.cov{grid-template-columns:1fr 1fr}.kpi b{font-size:17px}.ln{font-size:13px}}
+</style></head><body>
+<div class="demo"><b>Projekt demonstracyjny</b> – przykładowe materiały i ceny. Wykonanie: Grosz Games.</div>
+<header><div class="w"><div class="logo">🛏️</div><div><h1>Konfigurator materaca</h1><small>Zbuduj materac warstwa po warstwie</small></div></div></header>
+<main class="w">
+<section class="vis">
+ <h2>Przekrój Twojego materaca</h2><div class="sub" id="dims"></div>
+ <svg id="svg" viewBox="0 0 640 300" role="img" aria-label="Przekrój materaca"></svg>
+ <div class="kpi"><div><b id="kh">0 cm</b><span>wysokość wkładu</span></div><div><b id="kl">0</b><span>liczba warstw</span></div><div class="pr"><b id="kp">0 zł</b><span>cena</span></div></div>
+</section>
+<section>
+ <div class="card"><h3><i>1</i>Rozmiar materaca</h3>
+  <div class="chips" id="sizes"></div>
+  <div class="custom" id="custom"><label>Szerokość (cm)<input type="number" id="cw" min="60" max="220" value="150"></label><label>Długość (cm)<input type="number" id="cl" min="180" max="220" value="200"></label></div>
+  <div class="hint" id="tol"></div>
+ </div>
+ <div class="card"><h3><i>2</i>Warstwy materaca</h3>
+  <div class="edge">▲ Góra – strona do spania</div>
+  <div id="layers"></div>
+  <div class="edge">▼ Spód</div>
+  <div class="add"><select id="newm"></select><button class="btn" id="addb">+ Dodaj warstwę na górę</button></div>
+  <div class="hint">Kolejność zmieniasz strzałkami ↑ ↓. Przy sprężynach POCKET filc ochronny dodaje się automatycznie 🔒.</div>
+  <div class="warn" id="warn"></div>
+ </div>
+ <div class="card"><h3><i>3</i>Pokrowiec</h3><div class="cov" id="covers"></div></div>
+ <div class="card sum"><h3><i>4</i>Podsumowanie</h3><table id="sum"></table>
+  <button class="btn y" style="width:100%;margin-top:14px" id="ask">Wyślij zapytanie o ten materac</button>
+  <div class="ok" id="ok">✓ To wersja demonstracyjna – w gotowym sklepie konfiguracja trafi do koszyka lub na e-mail.</div>
+ </div>
+ <details class="adm"><summary>⚙️ Panel administracyjny – ceny (demo)</summary>
+  <p>Tutaj sklep sam zmienia ceny materiałów i pokrowców. W demo zmiany zapisują się w tej przeglądarce; w wersji docelowej – na serwerze sklepu.</p>
+  <table id="adm"></table>
+  <div class="row"><button class="btn y" id="save">Zapisz ceny</button><button class="btn" id="reset" style="background:#3b4458">Przywróć domyślne</button></div>
+ </details>
+</section>
+</main>
+<footer>Konfigurator materaca – projekt demonstracyjny · Grosz Games · groszgames.github.io</footer>
+<script>
+const MAT={
+ t25:{n:'Pianka T25',c:'#f2d27b',p:'dots',th:[2,3,4,5,6,8,10]},
+ hr35:{n:'Pianka HR35 (wysokoelastyczna)',c:'#8fc8e4',p:'dots',th:[2,3,4,5,6,8,10]},
+ visco:{n:'Pianka VISCO (termoelastyczna)',c:'#c6a3e6',p:'cells',th:[2,3,4,5,6,8]},
+ purtex:{n:'Pianka PURTEX (lateksowa)',c:'#f3e6c3',p:'holes',th:[2,3,4,5,6,8]},
+ mas:{n:'Pianka masująca (profilowana)',c:'#a6d69f',p:'wave',th:[5]},
+ kostka:{n:'Pianka KOSTKA',c:'#ffb48c',p:'grid',th:[5]},
+ kokos:{n:'Mata kokosowa',c:'#a06f3d',p:'fiber',th:[1,2,3]},
+ p12:{n:'Sprężyny kieszeniowe POCKET – 12 cm',c:'#dfe4ea',p:'spring',th:[12]},
+ p18:{n:'Sprężyny kieszeniowe POCKET – 18 cm',c:'#dfe4ea',p:'spring',th:[18]},
+ filc:{n:'Filc ochronny',c:'#8d939b',p:'felt',th:[1]}
+};
+const COV={fala:{n:'FALA',c:'#e6edf5'},aloe:{n:'ALOE VERA',c:'#cfe8c4'},silver:{n:'SILVER',c:'#c3c9cf'},ice:{n:'ICE',c:'#bfe5f4'},tencel:{n:'TENCEL',c:'#efe4d3'},black:{n:'Czarny pokrowiec',c:'#2b2d31'}};
+const SIZES=[[80,200],[90,200],[100,200],[120,200],[140,200],[160,200],[180,200],[200,200]];
+const DEF={m:{t25:9,hr35:14,visco:22,purtex:20,mas:16,kostka:17,kokos:18,p12:9,p18:8,filc:8},c:{fala:60,aloe:80,silver:90,ice:95,tencel:110,black:85},base:150,layer:15};
+let P=JSON.parse(JSON.stringify(DEF));
+try{const s=localStorage.getItem('mat_prices');if(s)P=Object.assign(P,JSON.parse(s))}catch(e){}
+let S={size:5,cw:150,cl:200,cover:'aloe',L:[{m:'visco',t:3},{m:'hr35',t:2},{m:'p18',t:18},{m:'t25',t:3}]};
+const $=id=>document.getElementById(id);
+const isP=m=>m==='p12'||m==='p18';
+const nm=n=>{const a=n.split(' (');return a[0].replace('Sprężyny kieszeniowe ','Sprężyny ')+(a[1]?'<small>'+a[1].replace(')','')+'</small>':'')};
+const zl=v=>Math.round(v).toLocaleString('pl-PL')+' zł';
+function dims(){return S.size<0?[S.cw,S.cl]:SIZES[S.size]}
+function build(){const out=[];S.L.forEach((l,i)=>{const prev=out[out.length-1];
+ if(prev&&isP(l.m)&&!isP(prev.m)&&prev.m!=='filc')out.push({m:'filc',t:1,auto:1});
+ if(prev&&isP(prev.m)&&!isP(l.m)&&l.m!=='filc')out.push({m:'filc',t:1,auto:1});
+ out.push(Object.assign({i},l))});return out}
+function price(full){const [w,l]=dims(),a=w*l/10000;let rows=[],sum=0;
+ full.forEach(x=>{const v=a*x.t*P.m[x.m];rows.push([MAT[x.m].n+' – '+x.t+' cm'+(x.auto?' (auto)':''),v]);sum+=v});
+ const cv=a*P.c[S.cover];rows.push(['Pokrowiec '+COV[S.cover].n,cv]);sum+=cv;
+ const lab=P.base+P.layer*full.length;rows.push(['Produkcja i klejenie ('+full.length+' warstw)',lab]);sum+=lab;return{rows,sum}}
+function svg(full){const H=full.reduce((s,x)=>s+x.t,0),k=Math.min(9,300/Math.max(H,1)),W=520,X=60,pad=8,top=24;
+ const h=H*k,VH=top+h+pad*2+40;let o=`<defs>
+ <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.2" fill="#0002"/><circle cx="8" cy="7" r="1" fill="#0002"/></pattern>
+ <pattern id="cells" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r="3" fill="none" stroke="#0002"/></pattern>
+ <pattern id="holes" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="8" cy="8" r="3.5" fill="#0001" stroke="#0002"/></pattern>
+ <pattern id="grid" width="14" height="14" patternUnits="userSpaceOnUse"><rect width="12" height="12" x="1" y="1" fill="none" stroke="#0003"/></pattern>
+ <pattern id="fiber" width="12" height="8" patternUnits="userSpaceOnUse"><path d="M0 6 Q3 0 6 5 T12 3" fill="none" stroke="#0004"/></pattern>
+ <pattern id="felt" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 6 L6 0" stroke="#fff3"/></pattern>
+ <pattern id="covp" width="24" height="10" patternUnits="userSpaceOnUse"><path d="M0 5 Q6 0 12 5 T24 5" fill="none" stroke="#0002"/></pattern></defs>`;
+ const cc=COV[S.cover].c;
+ o+=`<rect x="${X-pad}" y="${top-pad}" width="${W+pad*2}" height="${h+pad*2}" rx="16" fill="${cc}" stroke="#0003"/>`;
+ if(S.cover!=='black')o+=`<rect x="${X-pad}" y="${top-pad}" width="${W+pad*2}" height="${h+pad*2}" rx="16" fill="url(#covp)"/>`;
+ let y=top;full.forEach(x=>{const lh=x.t*k,M=MAT[x.m];
+  o+=`<rect x="${X}" y="${y}" width="${W}" height="${lh}" fill="${M.c}"/>`;
+  if(M.p==='spring'){for(let sx=X+8;sx<X+W-6;sx+=20){let d=`M${sx} ${y+3}`;const n=Math.max(4,Math.round(lh/9));for(let j=1;j<=n;j++)d+=` L${sx+(j%2?10:0)} ${y+3+j*(lh-6)/n}`;o+=`<path d="${d}" fill="none" stroke="#7a838e" stroke-width="2"/>`}}
+  else if(M.p==='wave'){let d=`M${X} ${y+lh}`;for(let sx=0;sx<=W;sx+=13)d+=` L${X+sx} ${y+(sx/13%2?lh*0.35:0)}`;d+=` L${X+W} ${y+lh}Z`;o=o.replace(/<rect x="[^"]*" y="[^"]*" width="[^"]*" height="[^"]*" fill="[^"]*"\/>$/,'');o+=`<rect x="${X}" y="${y}" width="${W}" height="${lh}" fill="${M.c}" opacity=".35"/><path d="${d}" fill="${M.c}" stroke="#0002"/>`}
+  else o+=`<rect x="${X}" y="${y}" width="${W}" height="${lh}" fill="url(#${M.p})"/>`;
+  o+=`<line x1="${X}" x2="${X+W}" y1="${y+lh}" y2="${y+lh}" stroke="#0003"/>`;
+  if(lh>=16){const lbl=(M.n.split(' (')[0].replace('Sprężyny kieszeniowe ','Sprężyny ').replace(/ – \d+ cm/,''))+' · '+x.t+' cm'+(x.auto?' 🔒':'');
+   o+=`<text x="${X+W/2}" y="${y+lh/2+5}" text-anchor="middle" font-size="${lh>=26?15:12}" font-weight="700" fill="#1d2230" paint-order="stroke" stroke="#ffffffcc" stroke-width="4">${lbl}</text>`}
+  y+=lh});
+ o+=`<line x1="${X-28}" x2="${X-28}" y1="${top}" y2="${top+h}" stroke="#2f4b7c" stroke-width="2"/><line x1="${X-34}" x2="${X-22}" y1="${top}" y2="${top}" stroke="#2f4b7c" stroke-width="2"/><line x1="${X-34}" x2="${X-22}" y1="${top+h}" y2="${top+h}" stroke="#2f4b7c" stroke-width="2"/>
+ <text x="${X-36}" y="${top+h/2}" font-size="13" font-weight="800" fill="#2f4b7c" text-anchor="middle" transform="rotate(-90 ${X-36} ${top+h/2})">${H} cm</text>
+ <text x="${X}" y="${top+h+pad+26}" font-size="13" fill="#6b7280">▲ góra – strona do spania na górze · pokrowiec ${COV[S.cover].n}</text>`;
+ $('svg').setAttribute('viewBox',`0 0 640 ${VH}`);$('svg').innerHTML=o;return H}
+function render(){const full=build(),[w,l]=dims();
+ $('sizes').innerHTML=SIZES.map((s,i)=>`<button class="chip${S.size===i?' on':''}" data-s="${i}">${s[0]}×${s[1]}</button>`).join('')+`<button class="chip${S.size<0?' on':''}" data-s="-1">Własny wymiar</button>`;
+ $('custom').classList.toggle('on',S.size<0);
+ $('tol').textContent=S.size<0?'Wymiar niestandardowy – dopuszczalna tolerancja ±3 cm.':'Wybierz rozmiar standardowy lub wpisz własny.';
+ let html='';full.forEach((x,k)=>{const M=MAT[x.m];
+  if(x.auto){html+=`<div class="layer auto"><div class="sw" style="background:${M.c}"></div><div class="ln">${M.n} · 1 cm<small>🔒 dodany automatycznie – chroni sprężyny</small></div></div>`;return}
+  const i=x.i,sel=M.th.length>1?`<select data-t="${i}">${M.th.map(t=>`<option${t===x.t?' selected':''}>${t}</option>`).join('')}</select> cm`:`<span style="font-size:13px;color:#6b7280">${x.t} cm</span>`;
+  html+=`<div class="layer"><div class="sw" style="background:${M.c}"></div><div class="ln">${nm(M.n)}</div>${sel}<button class="ib" data-u="${i}" ${i===0?'disabled':''} aria-label="w górę">↑</button><button class="ib" data-d="${i}" ${i===S.L.length-1?'disabled':''} aria-label="w dół">↓</button><button class="ib x" data-x="${i}" aria-label="usuń">✕</button></div>`});
+ $('layers').innerHTML=html||'<div class="hint">Brak warstw – dodaj pierwszą warstwę poniżej.</div>';
+ $('covers').innerHTML=Object.entries(COV).map(([k,c])=>`<button class="chip${S.cover===k?' on':''}" data-c="${k}"><span style="background:${c.c}"></span>${c.n}</button>`).join('');
+ const H=svg(full),pr=price(full);
+ $('dims').textContent=`Rozmiar ${w}×${l} cm · pokrowiec ${COV[S.cover].n}`;
+ $('kh').textContent=H+' cm';$('kl').textContent=full.length;$('kp').textContent=zl(pr.sum);
+ $('sum').innerHTML=`<tr><td>Rozmiar</td><td>${w}×${l} cm</td></tr><tr><td>Wysokość wkładu</td><td>${H} cm (z pokrowcem ok. ${H+2} cm)</td></tr>`+pr.rows.map(r=>`<tr><td>${r[0]}</td><td>${zl(r[1])}</td></tr>`).join('')+`<tr class="tot"><td>Razem (cena przykładowa)</td><td>${zl(pr.sum)}</td></tr>`;
+ $('warn').textContent=H>40?'Uwaga: materac ma ponad 40 cm wysokości – sprawdź, czy zmieści się w łóżku.':S.L.length>=10?'Maksymalnie 10 warstw.':'';
+ $('addb').disabled=S.L.length>=10;
+ $('adm').innerHTML=Object.entries(MAT).map(([k,m])=>`<tr><td>${m.n}<br><small style="opacity:.6">zł za 1 cm grubości / m²</small></td><td><input type="number" step="0.5" data-pm="${k}" value="${P.m[k]}"></td></tr>`).join('')+Object.entries(COV).map(([k,c])=>`<tr><td>Pokrowiec ${c.n}<br><small style="opacity:.6">zł / m²</small></td><td><input type="number" data-pc="${k}" value="${P.c[k]}"></td></tr>`).join('')+`<tr><td>Koszt bazowy produkcji (zł)</td><td><input type="number" data-pb value="${P.base}"></td></tr><tr><td>Koszt klejenia za warstwę (zł)</td><td><input type="number" data-pl value="${P.layer}"></td></tr>`}
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;const d=t.dataset;
+ if(d.s!==undefined){S.size=+d.s}else if(d.c){S.cover=d.c}
+ else if(d.u!==undefined){const i=+d.u;[S.L[i-1],S.L[i]]=[S.L[i],S.L[i-1]]}
+ else if(d.d!==undefined){const i=+d.d;[S.L[i+1],S.L[i]]=[S.L[i],S.L[i+1]]}
+ else if(d.x!==undefined){S.L.splice(+d.x,1)}
+ else if(t.id==='addb'){const m=$('newm').value;S.L.unshift({m,t:MAT[m].th.includes(3)?3:MAT[m].th[0]})}
+ else if(t.id==='ask'){$('ok').style.display='block';return}
+ else if(t.id==='save'){document.querySelectorAll('[data-pm]').forEach(i=>P.m[i.dataset.pm]=+i.value||0);document.querySelectorAll('[data-pc]').forEach(i=>P.c[i.dataset.pc]=+i.value||0);P.base=+document.querySelector('[data-pb]').value||0;P.layer=+document.querySelector('[data-pl]').value||0;try{localStorage.setItem('mat_prices',JSON.stringify(P))}catch(e){}t.textContent='✓ Zapisano';setTimeout(()=>t.textContent='Zapisz ceny',1500)}
+ else if(t.id==='reset'){P=JSON.parse(JSON.stringify(DEF));try{localStorage.removeItem('mat_prices')}catch(e){}}
+ else return;render()});
+document.addEventListener('change',e=>{const d=e.target.dataset;if(d.t!==undefined){S.L[+d.t].t=+e.target.value;render()}});
+['cw','cl'].forEach(id=>$(id).addEventListener('input',()=>{let w=+$('cw').value,l=+$('cl').value;S.cw=Math.min(220,Math.max(60,w||60));S.cl=Math.min(220,Math.max(180,l||180));render()}));
+$('newm').innerHTML=Object.entries(MAT).map(([k,m])=>`<option value="${k}">${m.n}</option>`).join('');
+render();
+</script></body></html>
